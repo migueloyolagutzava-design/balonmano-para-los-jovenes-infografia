@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a0533">
+<title>Balonmano — Guía para Jóvenes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0f0f;
+    --bg-card:#161616;
+    --bg-card2:#1c1c1e;
+    --accent-r:#ff0000;
+    --accent-c:#00ffff;
+    --accent-g:#39ff14;
+    --accent-p:#bf5fff;
+    --text:#f5f5f5;
+    --text-muted:#888;
+    --font-head:'Space Grotesk',sans-serif;
+    --font-body:'DM Sans',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .skip-link{position:absolute;top:-40px;left:0;background:var(--accent-c);color:#000;padding:8px 16px;z-index:9999;font-weight:700;transition:.3s}
+  .skip-link:focus{top:0}
+
+  /* NOISE OVERLAY */
+  body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:.4}
+
+  /* ── HOVER UNDERLINE (Efecto 2) ── */
+  .hover-underline{position:relative;display:inline-block;color:var(--text);cursor:default}
+  .hover-underline::after,.hover-underline::before{content:'';position:absolute;width:100%;height:2px;background:linear-gradient(to right,var(--accent-r),var(--accent-c));bottom:-5px;left:0;transform:scaleX(0);transform-origin:right;transition:transform 0.4s ease-out}
+  .hover-underline::before{top:-5px;transform-origin:left}
+  .hover-underline:hover::after,.hover-underline:hover::before{transform:scaleX(1)}
+
+  /* ── HERO ── */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:3rem 1rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,255,255,0.05) 0%,transparent 70%)}
+  .hero-eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent-c);margin-bottom:1.5rem;display:block}
+  .hero-h1{font-family:var(--font-head);font-size:clamp(3.5rem,10vw,8rem);font-weight:700;line-height:.95;text-transform:uppercase;letter-spacing:-.03em;margin-bottom:1.5rem}
+  .hero-h1 .line2{color:var(--accent-c)}
+  .hero-desc{max-width:540px;margin:0 auto 2.5rem;color:var(--text-muted);font-size:1.05rem;line-height:1.7}
+  .hero-stats{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+  .stat-num{font-family:var(--font-head);font-size:2.8rem;font-weight:700;line-height:1}
+  .stat-num.c{color:var(--accent-c)}
+  .stat-num.r{color:var(--accent-r)}
+  .stat-num.g{color:var(--accent-g)}
+  .stat-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);margin-top:.2rem}
+  .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-c{display:inline-block;padding:.8rem 2rem;border-radius:3px;font-family:var(--font-head);font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;cursor:pointer;border:none;transition:.3s}
+  .btn-solid{background:var(--accent-c);color:#000}
+  .btn-solid:hover{background:#fff;color:#000}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid #333}
+  .btn-ghost:hover{border-color:var(--accent-c);color:var(--accent-c)}
+
+  /* ── SECTIONS ── */
+  section{padding:5rem 0;position:relative;z-index:1}
+  .sec-tag{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent-c);margin-bottom:.4rem}
+  .sec-title{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,3rem);font-weight:700;text-transform:uppercase;line-height:1;margin-bottom:.8rem}
+  .sec-line{width:40px;height:2px;background:linear-gradient(to right,var(--accent-r),var(--accent-c));margin-bottom:2rem}
+
+  /* ── CARDS ── */
+  .card-dark{background:var(--bg-card);border:1px solid #222;border-radius:8px;padding:1.8rem;transition:.3s;height:100%;position:relative;overflow:hidden}
+  .card-dark:hover{border-color:#333;transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .card-num{font-family:var(--font-head);font-size:4rem;font-weight:700;color:rgba(255,255,255,0.04);position:absolute;top:.3rem;right:1rem;line-height:1;pointer-events:none}
+  .card-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid;margin-bottom:.7rem;display:inline-block}
+  .label-att{border-color:var(--accent-r);color:var(--accent-r)}
+  .label-def{border-color:#00bfa5;color:#00bfa5}
+  .label-key{border-color:var(--accent-c);color:var(--accent-c)}
+  .label-new{border-color:var(--accent-g);color:var(--accent-g)}
+  .card-icon{font-size:2rem;margin-bottom:.7rem;display:block}
+  .card-h{font-family:var(--font-head);font-size:1.15rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.7rem}
+  .card-p{color:var(--text-muted);font-size:.87rem;line-height:1.65}
+  .card-list{list-style:none;padding:0;color:var(--text-muted);font-size:.87rem;line-height:1.7}
+  .card-list li::before{content:'/ ';color:var(--accent-c)}
+
+  /* ── NAV TABS ── */
+  .tab-nav{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .tab-btn{background:#1c1c1e;border:1px solid #282828;color:var(--text-muted);padding:.6rem 1.4rem;border-radius:4px;font-family:var(--font-head);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:.25s}
+  .tab-btn.active,.tab-btn:hover{background:transparent;border-color:var(--accent-c);color:var(--accent-c)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block;animation:fadeUp .35s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ── FIELD SVG ── */
+  .field-box{background:var(--bg-card);border:1px solid #222;border-radius:8px;padding:2rem}
+
+  /* ── QUIZ ── */
+  .quiz-wrap{background:var(--bg-card);border:1px solid #222;border-radius:8px;padding:2.5rem}
+  .quiz-q{font-family:var(--font-head);font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:1.5rem;line-height:1.4}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  @media(max-width:576px){.quiz-opts{grid-template-columns:1fr}}
+  .qbtn{background:#1c1c1e;border:1px solid #282828;color:var(--text-muted);padding:.9rem 1.1rem;border-radius:6px;cursor:pointer;transition:.25s;font-size:.87rem;text-align:left;font-family:var(--font-body);line-height:1.4}
+  .qbtn:hover{border-color:var(--accent-c);color:var(--text)}
+  .qbtn.correct{background:rgba(0,255,255,0.08);border-color:var(--accent-c);color:var(--accent-c)}
+  .qbtn.wrong{background:rgba(255,0,0,0.08);border-color:var(--accent-r);color:var(--accent-r)}
+  .quiz-fb{margin-top:1rem;padding:.7rem 1rem;border-radius:6px;font-size:.87rem;display:none}
+  .qprog{height:2px;background:#1c1c1e;border-radius:2px;margin-bottom:2rem}
+  .qfill{height:100%;background:linear-gradient(to right,var(--accent-r),var(--accent-c));transition:.4s}
+  .qscore{font-family:var(--font-head);font-size:3rem;font-weight:700;text-align:center}
+  .qscore span{background:linear-gradient(to right,var(--accent-r),var(--accent-c));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* ── SOURCES ── */
+  .sources-box{background:var(--bg-card);border:1px solid #222;border-radius:8px;padding:1.5rem;font-size:.8rem;color:var(--text-muted);line-height:1.9}
+  .sources-box a{color:var(--accent-c);text-decoration:none}
+  .sources-box a:hover{text-decoration:underline}
+
+  /* ── FOOTER ── */
+  footer{border-top:1px solid #1a1a1a;padding:3rem 0;text-align:center;color:var(--text-muted);font-size:.82rem}
+  footer strong{color:var(--accent-c)}
+
+  /* ── FADE IN ── */
+  .fade-in{opacity:0;transform:translateY(20px);transition:.6s}
+  .fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body id="top">
+<a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+<!-- HERO -->
+<header class="hero" role="banner">
+  <div style="position:relative;z-index:2;max-width:900px">
+    <span class="hero-eyebrow">Recurso educativo interactivo · Versión 2025</span>
+    <h1 class="hero-h1">
+      <div>Táctica &</div>
+      <div class="line2">Balonmano</div>
+    </h1>
+    <p class="hero-desc">Entiende el deporte, sus reglas actualizadas, posiciones clave, técnicas de lanzamiento y estrategias tácticas en una sola guía visual.</p>
+    <div class="hero-stats">
+      <div><div class="stat-num c">7</div><div class="stat-label">En cancha</div></div>
+      <div><div class="stat-num r">40×20</div><div class="stat-label">Metros campo</div></div>
+      <div><div class="stat-num g">2×30</div><div class="stat-label">Min partido</div></div>
+    </div>
+    <div class="cta-row">
+      <a href="#contenido" class="btn-c btn-solid">Empezar</a>
+      <a href="#campo" class="btn-c btn-ghost">Ver el campo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- CONTENIDO CON TABS -->
+<section id="contenido">
+  <div class="container">
+    <div class="sec-tag">Módulos del juego</div>
+    <h2 class="sec-title"><span class="hover-underline">El deporte</span></h2>
+    <div class="sec-line"></div>
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('reglas',this)" role="tab" aria-selected="true">Reglas</button>
+      <button class="tab-btn" onclick="switchTab('posiciones',this)" role="tab">Posiciones</button>
+      <button class="tab-btn" onclick="switchTab('lanzamientos',this)" role="tab">Lanzamientos</button>
+      <button class="tab-btn" onclick="switchTab('portero',this)" role="tab">El portero</button>
+      <button class="tab-btn" onclick="switchTab('novedades',this)" role="tab">Novedades 2025</button>
+    </div>
+
+    <!-- TAB REGLAS -->
+    <div id="tab-reglas" class="tab-panel active">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-num">01</span>
+            <span class="card-icon">⚽</span>
+            <span class="card-label label-key">Objetivo</span>
+            <div class="card-h">Marcar más goles</div>
+            <p class="card-p">El equipo que anote más goles en la portería contraria durante dos tiempos de 30 minutos gana. Si hay empate al final, se juegan tiempos extra de 2×5 min para decidir al ganador.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-num">02</span>
+            <span class="card-icon">🤾</span>
+            <span class="card-label label-key">Regla de pasos</span>
+            <div class="card-h">Máximo 3 pasos</div>
+            <p class="card-p">Puedes dar hasta 3 pasos con el balón sin botar. Puedes mantener el balón máximo 3 segundos. La regla de los 3 pasos fue clarificada explícitamente por la IHF en julio de 2025.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-num">03</span>
+            <span class="card-icon">🚫</span>
+            <span class="card-label label-def">Área de 6 m</span>
+            <div class="card-h">Zona exclusiva del portero</div>
+            <p class="card-p">Ningún jugador de campo puede entrar ni tocar el balón dentro del área de 6 metros. Solo el portero puede estar en esa zona. Violación = lanzamiento libre para el equipo contrario.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-num">04</span>
+            <span class="card-icon">🟡</span>
+            <span class="card-label label-att">Sanciones</span>
+            <div class="card-h">Tarjetas y exclusiones</div>
+            <ul class="card-list">
+              <li>Amarilla: advertencia</li>
+              <li>2 min: exclusión temporal</li>
+              <li>Roja: descalificación</li>
+              <li>Dos árbitros con igual autoridad</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-num">05</span>
+            <span class="card-icon">🏐</span>
+            <span class="card-label label-key">El balón</span>
+            <div class="card-h">Control con los dedos</div>
+            <p class="card-p">El balón de cuero se controla con las yemas de los dedos. Talla 3 para hombres adultos (58-60 cm, 425-475 g). Talla 2 para mujeres y categorías juveniles.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-num">06</span>
+            <span class="card-icon">⏱️</span>
+            <span class="card-label label-key">Tiempo de juego</span>
+            <div class="card-h">2 × 30 minutos</div>
+            <p class="card-p">El reloj corre de forma continua en cada mitad, deteniéndose solo en tiempos muertos, lesiones o faltas. Descanso de 10 minutos entre tiempos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB POSICIONES -->
+    <div id="tab-posiciones" class="tab-panel">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🎯</span>
+            <span class="card-label label-key">Dirección</span>
+            <div class="card-h">Central</div>
+            <p class="card-p">El director del juego ofensivo. Distribuye el balón, lee la defensa y decide si atacar o dar el pase. Altura típica: 1,90–2,00 m. Requiere alta visión táctica y liderazgo.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">💪</span>
+            <span class="card-label label-att">Ataque</span>
+            <div class="card-h">Lateral Dcho / Izdo</div>
+            <p class="card-p">Potencia de lanzamiento, capacidad de fijación y buena visión periférica. Atacan desde ángulos laterales y generan espacios para el pivote y el central.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">⚡</span>
+            <span class="card-label label-att">Velocidad</span>
+            <div class="card-h">Extremo Dcho / Izdo</div>
+            <p class="card-p">Los más rápidos y ágiles. Atacan junto a las líneas laterales con ángulos estrechos. Su elasticidad les permite saltar y disparar casi sin ángulo hacia portería.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🛡️</span>
+            <span class="card-label label-def">Pivote</span>
+            <div class="card-h">Pivote</div>
+            <p class="card-p">Jugador físico que trabaja dentro del área rival, realiza bloqueos, recibe pases en situaciones de igualdad numérica y finiquita jugadas de cerca. Aguanta el contacto defensivo.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🧤</span>
+            <span class="card-label label-def">Defensa</span>
+            <div class="card-h">Portero</div>
+            <p class="card-p">La pieza más importante. Sus reflejos y visión de juego determinan la seguridad defensiva. Casi todos los contraataques nacen de sus manos. Decisivo en el lanzamiento de 7 m.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB LANZAMIENTOS -->
+    <div id="tab-lanzamientos" class="tab-panel">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🚀</span>
+            <span class="card-label label-att">Aéreo</span>
+            <div class="card-h hover-underline">Lanzamiento en suspensión</div>
+            <p class="card-p">El jugador marca los pasos reglamentarios y salta verticalmente. En suspensión sobrepasa a la defensa en altura y dispara durante la caída. Es el lanzamiento más común en el balonmano moderno por la ventaja de altura que genera.</p>
+            <p class="card-p" style="margin-top:.7rem;color:var(--accent-c)">✓ Ventaja: Supera bloqueo defensivo por alto</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🎯</span>
+            <span class="card-label label-att">Control</span>
+            <div class="card-h hover-underline">Lanzamiento en apoyo</div>
+            <p class="card-p">El jugador mantiene al menos un pie en el suelo durante el lanzamiento. Permite amagar el tiro y rectificar la dirección o potencia según la respuesta del portero o la defensa.</p>
+            <p class="card-p" style="margin-top:.7rem;color:var(--accent-c)">✓ Ventaja: Capacidad de amague y lectura defensiva</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">👇</span>
+            <span class="card-label label-att">Sorpresa</span>
+            <div class="card-h hover-underline">Lanzamiento de cadera</div>
+            <p class="card-p">Disparo desde abajo ocultando el balón junto al cuerpo. Sorprende tanto al portero como a la defensa porque la trayectoria del balón es completamente diferente a lo esperado.</p>
+            <p class="card-p" style="margin-top:.7rem;color:var(--accent-c)">✓ Ventaja: Efecto sorpresa, ángulo inesperado</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🌊</span>
+            <span class="card-label label-att">Dinámico</span>
+            <div class="card-h hover-underline">Salto en longitud</div>
+            <p class="card-p">El jugador salta horizontalmente consiguiendo más distancia. Supera a la defensa lateralmente y puede disparar desde ángulos inesperados. Muy usado por los extremos en la línea lateral.</p>
+            <p class="card-p" style="margin-top:.7rem;color:var(--accent-c)">✓ Ventaja: Supera defensa por movimiento lateral</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB PORTERO -->
+    <div id="tab-portero" class="tab-panel">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-7 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🧤</span>
+            <span class="card-label label-def">Jugador clave</span>
+            <div class="card-h hover-underline">El portero — Pieza angular del sistema</div>
+            <p class="card-p" style="margin-bottom:1rem">De su juego depende en gran medida la seguridad defensiva del equipo. Un buen portero debe reunir: <strong style="color:var(--text)">velocidad de reacción, agilidad, sangre fría ante la presión y una visión táctica avanzada</strong>.</p>
+            <p class="card-p" style="margin-bottom:1rem">Casi todos los contraataques nacen de sus manos: el portero lee el espacio, decide el pase largo y activa la transición ofensiva en segundos.</p>
+            <p class="card-p">La jugada más crítica: <strong style="color:var(--accent-c)">defender el lanzamiento de 7 metros</strong> (penalti). La nueva norma IHF 2025 establece que golpear la cabeza del portero en un penalti conlleva 2 minutos de exclusión para el lanzador.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="row g-3">
+            <div class="col-6 fade-in"><div class="card-dark text-center" style="padding:1.4rem 1rem"><div style="font-size:2.5rem">⚡</div><div class="card-h" style="font-size:.95rem;margin:.4rem 0">Reflejos</div><p class="card-p" style="font-size:.8rem">Reacción en ms</p></div></div>
+            <div class="col-6 fade-in"><div class="card-dark text-center" style="padding:1.4rem 1rem"><div style="font-size:2.5rem">👁️</div><div class="card-h" style="font-size:.95rem;margin:.4rem 0">Visión</div><p class="card-p" style="font-size:.8rem">Lectura táctica</p></div></div>
+            <div class="col-6 fade-in"><div class="card-dark text-center" style="padding:1.4rem 1rem"><div style="font-size:2.5rem">🧊</div><div class="card-h" style="font-size:.95rem;margin:.4rem 0">Sangre fría</div><p class="card-p" style="font-size:.8rem">Bajo presión</p></div></div>
+            <div class="col-6 fade-in"><div class="card-dark text-center" style="padding:1.4rem 1rem"><div style="font-size:2.5rem">🚀</div><div class="card-h" style="font-size:.95rem;margin:.4rem 0">Contraataque</div><p class="card-p" style="font-size:.8rem">Lanzador de juego</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB NOVEDADES 2025 -->
+    <div id="tab-novedades" class="tab-panel">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">👥</span>
+            <span class="card-label label-new">IHF 2025</span>
+            <div class="card-h">Convocatoria ampliada</div>
+            <p class="card-p">Los equipos ahora pueden incluir hasta <strong style="color:var(--accent-c)">16 jugadores</strong> en la convocatoria de partido (antes 14). Mayor rotación y gestión del esfuerzo físico.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🎯</span>
+            <span class="card-label label-new">IHF 2025</span>
+            <div class="card-h">Penalti y cabeza</div>
+            <p class="card-p">Golpear la cabeza del portero en un lanzamiento de 7 metros → <strong style="color:var(--accent-c)">2 minutos de exclusión</strong> (ya no es tarjeta roja directa). Protección explícita del portero.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">👟</span>
+            <span class="card-label label-new">IHF 2025</span>
+            <div class="card-h">Definición de los 3 pasos</div>
+            <p class="card-p">La IHF aclaró explícitamente: se permiten hasta <strong style="color:var(--accent-c)">3 pasos</strong> al recibir el balón de otro jugador o al recuperarlo tras un bote. Reduce las interpretaciones arbitrales.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">📍</span>
+            <span class="card-label label-new">IHF 2025</span>
+            <div class="card-h">Saque de centro</div>
+            <p class="card-p">Nueva norma: el árbitro solo puede pitar el saque cuando <strong style="color:var(--accent-c)">tanto el balón como el lanzador estén completamente dentro</strong> de la zona de saque. Mayor claridad.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">👔</span>
+            <span class="card-label label-new">IHF 2025</span>
+            <div class="card-h">Oficiales del equipo</div>
+            <p class="card-p">Máximo <strong style="color:var(--accent-c)">5 oficiales</strong> de equipo en banquillo. Solo el "oficial responsable" puede dirigirse a la mesa y a los árbitros durante el partido.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 fade-in">
+          <div class="card-dark">
+            <span class="card-icon">🔢</span>
+            <span class="card-label label-new">IHF 2025</span>
+            <div class="card-h">Desempate en tandas</div>
+            <p class="card-p">Si hay empate en los lanzamientos de 7 m, cada equipo debe <strong style="color:var(--accent-c)">designar nuevos jugadores cada 5 lanzamientos</strong> hasta determinar al ganador.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPO -->
+<section id="campo" style="background:#0a0a0a">
+  <div class="container">
+    <div class="sec-tag">Diagrama oficial</div>
+    <h2 class="sec-title"><span class="hover-underline">El campo</span> 40 × 20 m</h2>
+    <div class="sec-line"></div>
+    <div class="field-box fade-in">
+      <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:420px" role="img" aria-label="Diagrama del campo de balonmano">
+        <rect x="40" y="30" width="620" height="320" rx="4" fill="#111" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+        <line x1="350" y1="30" x2="350" y2="350" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="6,4"/>
+        <path d="M40,190 a110,110 0 0,1 110,-110 a110,110 0 0,1 110,110" fill="rgba(0,255,255,0.05)" stroke="#00ffff" stroke-width="1.5"/>
+        <path d="M660,190 a110,110 0 0,0 -110,-110 a110,110 0 0,0 -110,110" fill="rgba(0,255,255,0.05)" stroke="#00ffff" stroke-width="1.5"/>
+        <path d="M40,190 a160,160 0 0,1 160,-160 a160,160 0 0,1 160,160" fill="none" stroke="rgba(0,255,255,0.2)" stroke-width="1" stroke-dasharray="8,6"/>
+        <path d="M660,190 a160,160 0 0,0 -160,-160 a160,160 0 0,0 -160,160" fill="none" stroke="rgba(0,255,255,0.2)" stroke-width="1" stroke-dasharray="8,6"/>
+        <rect x="28" y="155" width="18" height="70" rx="2" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        <rect x="654" y="155" width="18" height="70" rx="2" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        <line x1="117" y1="175" x2="117" y2="205" stroke="#ff0000" stroke-width="2"/>
+        <line x1="583" y1="175" x2="583" y2="205" stroke="#ff0000" stroke-width="2"/>
+        <text x="350" y="22" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="DM Sans,sans-serif">20 m</text>
+        <text x="18" y="200" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="DM Sans,sans-serif" transform="rotate(-90,18,200)">40 m</text>
+        <text x="110" y="222" text-anchor="middle" fill="#ff0000" font-size="10" font-family="DM Sans,sans-serif">7m</text>
+        <text x="166" y="280" text-anchor="middle" fill="#00ffff" font-size="10" font-family="DM Sans,sans-serif">6m</text>
+        <text x="218" y="298" text-anchor="middle" fill="rgba(0,255,255,0.4)" font-size="10" font-family="DM Sans,sans-serif">9m</text>
+      </svg>
+      <div class="d-flex flex-wrap gap-3 mt-3">
+        <span style="font-size:.8rem;color:#888"><span style="color:#00ffff">●</span> Área portero 6 m</span>
+        <span style="font-size:.8rem;color:#888"><span style="color:rgba(0,255,255,.5)">●</span> Línea libre 9 m</span>
+        <span style="font-size:.8rem;color:#888"><span style="color:#ff0000">●</span> Penalti 7 m</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <div class="sec-tag">Autoevaluación</div>
+    <h2 class="sec-title"><span class="hover-underline">Test de conocimiento</span></h2>
+    <div class="sec-line"></div>
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <div class="quiz-wrap fade-in">
+          <div class="qprog"><div class="qfill" id="qprog"></div></div>
+          <div id="qarea"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes" style="background:#0a0a0a">
+  <div class="container">
+    <div class="sec-tag">Bibliografía</div>
+    <h2 class="sec-title"><span class="hover-underline">Fuentes</span></h2>
+    <div class="sec-line"></div>
+    <div class="sources-box">
+      <strong style="color:var(--accent-c)">Fuentes consultadas y actualizadas (2025–2026):</strong><br><br>
+      1. <strong>IHF</strong> (julio 2025). <em>Amended Rules of the Game enforced from 1 July 2025</em>. <a href="https://www.ihf.info" target="_blank" rel="noopener">ihf.info</a><br>
+      2. <strong>EHF</strong> (septiembre 2025). <em>Rules and regulations adjustments for 2025/26 season</em>. <a href="https://www.eurohandball.com" target="_blank" rel="noopener">eurohandball.com</a><br>
+      3. <strong>Inside The Games</strong> (julio 2025). <em>Handball implements rule changes</em>. <a href="https://www.insidethegames.biz" target="_blank" rel="noopener">insidethegames.biz</a><br>
+      4. <strong>Reform Sports</strong> (febrero 2026). <em>What Are the Rules of Handball?</em> <a href="https://en.reformsports.com" target="_blank" rel="noopener">reformsports.com</a><br>
+      5. <strong>Federación Madrileña de Balonmano</strong> (2025). <em>Reglamentos temporada 2025/2026</em>. <a href="https://www.fmbalonmano.com" target="_blank" rel="noopener">fmbalonmano.com</a><br>
+      6. <strong>EL MUNDO — Infografía original</strong>. <em>Balonmano: campo, técnicas y jugadores</em>. Coordina: F.A. Anguís · Textos: Carolina G. Miranda (base de contenido actualizada).
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p style="font-family:var(--font-head);font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-c)">Balonmano — Guía Educativa Interactiva para Jóvenes</p>
+    <p style="margin-top:.4rem">Creado por: <strong>Miguel Oyola</strong> · 2025 · HTML5 · CSS3 · Bootstrap 5 · JavaScript</p>
+    <p style="margin-top:.3rem;font-size:.72rem;color:#444">Normativa actualizada IHF julio 2025 · Recurso pedagógico</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── TABS ──
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+  document.querySelectorAll('#tab-'+id+' .fade-in').forEach(el=>el.classList.add('visible'));
+}
+
+// ── QUIZ ──
+const qs=[
+  {q:"¿Cuántos jugadores hay en el campo por equipo en balonmano?",opts:["5 jugadores","6 jugadores","7 jugadores","9 jugadores"],c:2,fb:"Correcto. Cada equipo tiene 7 jugadores en cancha: 6 de campo + 1 portero."},
+  {q:"¿Cuántos pasos puede dar un jugador con el balón sin botar según IHF 2025?",opts:["1 paso","2 pasos","3 pasos","4 pasos"],c:2,fb:"Correcto. La IHF clarificó en 2025 que se permiten hasta 3 pasos al recibir o recuperar el balón."},
+  {q:"¿Qué nueva sanción aplica la IHF 2025 por golpear la cabeza del portero en un penalti?",opts:["Tarjeta roja","Tarjeta amarilla","2 minutos de exclusión","Expulsión definitiva"],c:2,fb:"Correcto. Desde julio 2025, ese acto se castiga con 2 minutos, no con tarjeta roja directa."},
+  {q:"¿Cuántos jugadores puede incluir una convocatoria IHF 2025?",opts:["12","14","16","18"],c:2,fb:"Correcto. La IHF amplió la convocatoria a 16 jugadores por partido en 2025."},
+  {q:"¿Qué técnica de lanzamiento oculta el balón y dispara desde abajo sorprendiendo al portero?",opts:["Suspensión","Apoyo","Cadera","Salto en longitud"],c:2,fb:"Correcto. El lanzamiento de cadera se realiza ocultando el balón junto al cuerpo y disparando desde abajo."}
+];
+let ci=0,sc=0;
+function renderQ(){
+  const q=qs[ci];
+  document.getElementById('qprog').style.width=(ci/qs.length*100)+'%';
+  document.getElementById('qarea').innerHTML=`
+    <div class="quiz-q" aria-live="polite">Pregunta ${ci+1}/${qs.length}<br>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="qbtn" onclick="ans(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="qfb" role="alert"></div>`;
+}
+function ans(i){
+  const q=qs[ci];
+  document.querySelectorAll('.qbtn').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('qfb');
+  if(i===q.c){document.querySelectorAll('.qbtn')[i].classList.add('correct');sc++;fb.style.cssText='background:rgba(0,255,255,.07);border:1px solid #00ffff;color:#00ffff;display:block';}
+  else{document.querySelectorAll('.qbtn')[i].classList.add('wrong');document.querySelectorAll('.qbtn')[q.c].classList.add('correct');fb.style.cssText='background:rgba(255,0,0,.07);border:1px solid #ff0000;color:#ff0000;display:block';}
+  fb.textContent=q.fb;
+  setTimeout(()=>{ci++;ci<qs.length?renderQ():showRes();},2200);
+}
+function showRes(){
+  document.getElementById('qprog').style.width='100%';
+  const p=Math.round(sc/qs.length*100);
+  document.getElementById('qarea').innerHTML=`<div class="qscore"><span>${sc}/${qs.length}</span></div>
+  <p style="text-align:center;color:#888;margin:.5rem 0 1.5rem;font-family:var(--font-head);font-size:1.1rem">${p>=80?'Excelente dominio táctico 🏆':p>=60?'Buen nivel, sigue practicando ✅':'Revisa los módulos y repite 📚'}</p>
+  <div style="text-align:center"><button class="btn-c btn-solid" onclick="ci=0;sc=0;renderQ()">Repetir test</button></div>`;
+}
+renderQ();
+
+// ── FADE IN ──
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// ── SW ──
+if('serviceWorker' in navigator){const c=`self.addEventListener('install',e=>e.waitUntil(caches.open('bmjov-v1').then(c=>c.addAll(['/']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;navigator.serviceWorker.register(URL.createObjectURL(new Blob([c],{type:'application/javascript'}))).catch(()=>{});}
+</script>
+</body>
+</html>
